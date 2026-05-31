@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ lesson.title }}</h2>
+<p>{{ lesson.content|replace('\n', '<br>')|safe }}</p>
+
+<h5>Sample code</h5>
+<pre class="codebox"><code>{{ lesson.sample_code }}</code></pre>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Back to lessons</a>
+{% endblock %}

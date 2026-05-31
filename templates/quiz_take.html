@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<form method="post">
+  {% for q in questions %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <p><strong>Q{{ loop.index }}. {{ q.text }}</strong></p>
+      {% set opts = q.options.split('\n') %}
+      {% for o in opts %}
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="question_{{ q.id }}" id="q{{ q.id }}_{{ loop.index0 }}" value="{{ loop.index0 }}">
+        <label class="form-check-label" for="q{{ q.id }}_{{ loop.index0 }}">{{ o }}</label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <button class="btn btn-success" type="submit">Submit Answers</button>
+  <a class="btn btn-secondary" href="{{ url_for('quiz_list') }}">Back</a>
+</form>
+{% endblock %}
+

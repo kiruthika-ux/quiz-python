@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Results — {{ quiz.title }}</h2>
+<p>Your score: <strong>{{ score }}</strong> / {{ total }}</p>
+
+<div class="mt-4">
+  {% for d in details %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <p><strong>{{ loop.index }}. {{ d.question.text }}</strong></p>
+      <p>Selected: {% if d.selected is not none %}{{ d.question.options.split('\n')[d.selected] }}{% else %}No answer{% endif %}</p>
+      <p>Correct: {{ d.question.options.split('\n')[d.correct] }}</p>
+      {% if d.is_correct %}
+        <span class="badge bg-success">Correct</span>
+      {% else %}
+        <span class="badge bg-danger">Wrong</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<a class="btn btn-primary" href="{{ url_for('quiz_list') }}">Back to Quizzes</a>
+{% endblock %}
+
+
