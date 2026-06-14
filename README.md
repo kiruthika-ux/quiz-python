@@ -60,6 +60,7 @@ The application uses SQLite (`data.sqlite`) and SQLAlchemy ORM to manage:
 * Quizzes
 * Questions
 
+
 ## 🔮 Future Enhancements
 
 * User Authentication
